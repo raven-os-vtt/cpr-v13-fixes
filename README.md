@@ -14,4 +14,4 @@ Install manifest:
 https://github.com/raven-os-vtt/cpr-v13-fixes/releases/latest/download/module.json
 ```
 
-Versions: a new fix bumps the middle number, a change to a fix bumps the last. Releases: push a tag matching `version` in `module.json`; tags with a hyphen become pre-releases. MIT licensed.
+Versions: a new fix bumps the middle number, a change to a fix bumps the last. Releases: on GitHub, **Draft a new release** with tag `v<version>` matching `module.json`, then Publish; the workflow attaches the files. Untested versions go out as **pre-releases**. MIT licensed.
