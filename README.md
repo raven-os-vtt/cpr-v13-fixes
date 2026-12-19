@@ -1,0 +1,17 @@
+# RAVEN//OS — V13 Fixes (`cpr-v13-fixes`)
+
+Small, self-contained hotfixes for a **Cyberpunk RED** world on **Foundry VTT V13** (RED-Core 0.93.x). One file per fix; each warns the GM and steps aside if it can't install.
+
+| File | Fix | Ends when |
+|---|---|---|
+| `fixes.js` | Real Gregorian world calendar, so Pneuma Crew Tools dates match Simple Calendar Reborn. | Crew Tools / Foundry handle the calendar themselves. |
+| `ammo-guard.js` | A spare ammo stack is never deleted together with the loaded gun that points at it. | RED-Core fixes this upstream. |
+| `cyberware-guard.js` | Cyberware kept inside a gear container no longer blocks sheet attacks (Pneuma Combat Tools 2.0.8). | RED-Core fixes this upstream. |
+
+Install manifest:
+
+```
+https://github.com/raven-os-vtt/cpr-v13-fixes/releases/latest/download/module.json
+```
+
+Versions: a new fix bumps the middle number, a change to a fix bumps the last. Releases: push a tag matching `version` in `module.json`; tags with a hyphen become pre-releases. MIT licensed.
