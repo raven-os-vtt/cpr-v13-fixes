@@ -7,6 +7,8 @@ Small, self-contained hotfixes for a **Cyberpunk RED** world on **Foundry VTT V1
 | `fixes.js` | Real Gregorian world calendar, so Pneuma Crew Tools dates match Simple Calendar Reborn. | Crew Tools / Foundry handle the calendar themselves. |
 | `ammo-guard.js` | A spare ammo stack is never deleted together with the loaded gun that points at it. | RED-Core fixes this upstream. |
 | `cyberware-guard.js` | Cyberware kept inside a gear container no longer blocks sheet attacks (Pneuma Combat Tools 2.0.8). | RED-Core fixes this upstream. |
+| `actor-create-return.js` | `Actor.implementation.create` always returns the new actor (RED-Core 0.93.2 returns nothing for containers, mooks, Black ICE and demons; broke Pneuma Crew Tools' new-headquarters save). | RED-Core fixes this upstream. |
+| `container-create-defaults.js` | A new container keeps the ownership and container type its creator asked for (RED-Core made every new one a shop owned by all players). Sidebar-made containers are unchanged. | RED-Core fixes this upstream. |
 
 Install manifest:
 
