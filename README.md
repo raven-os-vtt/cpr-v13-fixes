@@ -1,4 +1,4 @@
-# RAVEN//OS — V13 Fixes (`cpr-v13-fixes`)
+# RAVEN//OS — V13 Fixes
 
 Small fixes for **Cyberpunk RED-Core 0.93** on **Foundry VTT V13**, found while moving a long-running campaign to V13. Each fix is one file, can be switched off on its own, and steps aside with a warning to the GM if RED-Core's code has changed under it.
 
@@ -39,4 +39,7 @@ One file per fix, named for what it fixes, with a header comment: problem, cause
 
 Releases: on GitHub, **Draft a new release** with tag `v<version>` matching `module.json`, then Publish; the workflow attaches `module.json` and `module.zip`. Untested versions go out as **pre-releases**.
 
-MIT licensed.
+---
+
+Part of the [RAVEN//OS modules](https://github.com/raven-os-vtt). MIT licensed.
+Unofficial fan-made module. Not affiliated with or endorsed by R. Talsorian Games, the Cyberpunk RED-Core system team, or Foundry VTT.
