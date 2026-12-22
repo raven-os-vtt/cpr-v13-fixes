@@ -22,6 +22,8 @@
 //
 // End condition: remove when RED-Core's actor classes return the created actor from `create`.
 
+import { fixEnabled, logDisabled } from "./settings.js";
+
 const MODULE = "cpr-v13-fixes";
 const PATCHED = Symbol.for("cpr-v13-fixes.actorCreateReturn");
 const TOKEN_KEY = "cprV13CreateToken";
@@ -77,6 +79,7 @@ function wrapCreate(cls) {
 
 async function installCreateFix() {
   if (game.system.id !== "cyberpunk-red-core") return;
+  if (!fixEnabled("actorCreateReturn")) { logDisabled("actorCreateReturn"); return; }
   const base = foundry.utils.getRoute(`systems/${game.system.id}/modules/actor`) + "/";
   const patched = [];
   const missing = [];

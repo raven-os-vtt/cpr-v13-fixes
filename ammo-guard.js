@@ -14,6 +14,8 @@
 // ammo stack on its own still works as before, and empty (amount 0) placeholder stacks are still
 // deleted with their gun.
 
+import { fixEnabled, logDisabled } from "./settings.js";
+
 const MODULE = "cpr-v13-fixes";
 const PATCHED = Symbol.for("cpr-v13-fixes.ammoGuard");
 
@@ -76,6 +78,7 @@ function wrapDelete(cls) {
 
 async function installAmmoGuard() {
   if (game.system.id !== "cyberpunk-red-core") return;
+  if (!fixEnabled("ammoGuard")) { logDisabled("ammoGuard"); return; }
   const base = foundry.utils.getRoute(`systems/${game.system.id}/modules/actor`) + "/";
   const patched = [];
   for (const file of RED_ACTOR_FILES) {

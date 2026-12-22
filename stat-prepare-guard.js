@@ -20,6 +20,8 @@
 // Ends when: RED-Core resets stats in prepareBaseData, or nothing calls prepareData() on prepared
 // actors any more (Pneuma bug P7: Combat Tools should call actor.reset()).
 
+import { fixEnabled, logDisabled } from "./settings.js";
+
 const MODULE = "cpr-v13-fixes";
 const PATCHED = Symbol.for("cpr-v13-fixes.statPrepareGuard");
 
@@ -55,6 +57,7 @@ function wrapPrepareBase(cls) {
 
 export async function installStatPrepareGuard() {
   if (game.system.id !== "cyberpunk-red-core") return false;
+  if (!fixEnabled("statPrepareGuard")) { logDisabled("statPrepareGuard"); return false; }
   const file = foundry.utils.getRoute(`systems/${game.system.id}/modules/actor`) + "/cpr-actor.js";
   let ok = false;
   try {

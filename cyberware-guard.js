@@ -13,6 +13,8 @@
 // that top item counts as installed. A chip in a ChipVault (gear, not installed) is therefore
 // "not installed in the actor", which is what RED intends.
 
+import { fixEnabled, logDisabled } from "./settings.js";
+
 const MODULE = "cpr-v13-fixes";
 const PATCHED = Symbol.for("cpr-v13-fixes.cyberwareGuard");
 
@@ -34,6 +36,7 @@ function isInstalledInActor() {
 
 async function installCyberwareGuard() {
   if (game.system.id !== "cyberpunk-red-core") return;
+  if (!fixEnabled("cyberwareGuard")) { logDisabled("cyberwareGuard"); return; }
   const url = foundry.utils.getRoute(`systems/${game.system.id}/modules/datamodels/item/cyberware-datamodel.js`);
   try {
     const cls = (await import(url)).default;

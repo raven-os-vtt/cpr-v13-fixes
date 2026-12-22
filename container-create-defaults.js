@@ -22,6 +22,8 @@
 //
 // End condition: remove when RED-Core applies its container defaults only where the data has none.
 
+import { fixEnabled, logDisabled } from "./settings.js";
+
 const MODULE = "cpr-v13-fixes";
 const PATCHED = Symbol.for("cpr-v13-fixes.containerCreateDefaults");
 const KEEP_KEY = "cprV13KeepContainerType";
@@ -81,6 +83,7 @@ function wrapContainer(cls) {
 
 async function installContainerDefaultsFix() {
   if (game.system.id !== SYSTEM_ID) return;
+  if (!fixEnabled("containerCreateDefaults")) { logDisabled("containerCreateDefaults"); return; }
   const url = foundry.utils.getRoute(`systems/${SYSTEM_ID}/modules/actor/cpr-container.js`);
   try {
     const cls = (await import(url)).default;
