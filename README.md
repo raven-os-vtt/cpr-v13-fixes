@@ -20,13 +20,16 @@ Every fix is on by default. Switch any of them off in **Configure Settings → V
 
 | Setting | What it fixes | Removed when |
 |---|---|---|
-| Keep spare ammo when a loaded gun is removed | A loaded gun points at a spare ammo stack. Taking that gun out of a container, selling it to a vendor, or deleting it with its installed items deletes the whole stack (we lost 24 rounds from a locker). Stacks with rounds left are now kept and only unlinked. | RED-Core fixes it |
+| Keep spare ammo when a loaded gun is removed | A loaded gun points at a spare ammo stack. Taking that gun out of a container, selling it to a vendor, or deleting it with its installed items deletes the whole stack (we lost 24 rounds from a locker). Stacks with rounds left are now kept and only unlinked. | RED-Core fixes [#1483](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1483) |
 | Cyberware in gear containers doesn't block attacks | Cyberware stored inside a gear item (e.g. Memory Chips in a chip holder) makes RED's "installed in actor" check crash, and that character can't attack from the sheet with Pneuma Combat Tools. | RED-Core fixes it |
-| Creating an actor from code returns the new actor | `Actor.implementation.create` returns nothing for containers, mooks, Black ICE and demons, so modules that use the result fail (e.g. Pneuma Crew Tools' new headquarters). | RED-Core fixes it |
-| New containers keep the type and ownership asked for | Every container a module creates comes out as a shop owned by all players (e.g. Crew Tools' HQ storage, or a duplicated stash). The creator's choices are now kept. Containers made from the sidebar are unchanged. | RED-Core fixes it |
-| Injury penalties apply once | If an actor is prepared twice, Active Effects stack: Broken Leg takes MOVE 10 to 2 instead of 6 after a page reload (Dismembered Leg, Collapsed Lung too). Pneuma Combat Tools 2.0.8–2.0.10 prepares injured actors again at startup. Stats now start from saved data each time. | RED-Core resets stats when preparing, and nothing re-prepares actors |
+| Creating an actor from code returns the new actor | `Actor.implementation.create` returns nothing for containers, mooks, Black ICE and demons, so modules that use the result fail (e.g. Pneuma Crew Tools' new headquarters). | RED-Core fixes [#1484](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1484) |
+| New containers keep the type and ownership asked for | Every container a module creates comes out as a shop owned by all players (e.g. Crew Tools' HQ storage, or a duplicated stash). The creator's choices are now kept. Containers made from the sidebar are unchanged. | RED-Core fixes [#1485](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1485) |
+| Injury penalties apply once | If an actor is prepared twice, Active Effects stack: Broken Leg takes MOVE 10 to 2 instead of 6 after a page reload (Dismembered Leg, Collapsed Lung too). Pneuma Combat Tools 2.0.8–2.0.10 prepares injured actors again at startup. Stats now start from saved data each time. | RED-Core fixes [#1486](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/-/work_items/1486) and Combat Tools stops re-preparing |
 
 ## Reporting
+
+Each RED-Core bug above is reported to the RED-Core team; the links in the table go to those reports.
+
 
 Found a problem, or a fix that's no longer needed? Open an issue: https://github.com/raven-os-vtt/cpr-v13-fixes/issues
 
